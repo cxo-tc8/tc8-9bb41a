@@ -657,6 +657,7 @@ a.btn{text-decoration:none}
 .stag{display:inline-block;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:99px;margin-top:4px}
 .stag.red{background:#fdecea;color:#b4261a}
 .stag.amber{background:#fff4e0;color:#8a5a00}
+.stag.green{background:#e4f4e9;color:#1c6b38;margin-top:0;white-space:nowrap}
 .evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .evcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
   overflow:hidden;cursor:pointer;transition:box-shadow .18s,transform .12s}
@@ -890,7 +891,7 @@ a.btn{text-decoration:none}
 <main class="wrap view" id="v-ndetail"></main>
 <main class="wrap view" id="v-help"></main>
 
-<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-11-29 08:21</div>
+<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-27 15:07</div>
 <nav class="nav" role="navigation">
   <div class="brand">
     <img src="logo.png" alt="CXO TC8" width="72" height="72">
@@ -2528,6 +2529,20 @@ async function renderAdmin(){
   const streakRed = MEMBERS.filter(m => (STREAK[m.id] || 0) >= 3);
   // 黃燈＝連續 2 次：幹部要主動提醒「下次再不來、也沒請假就請退」（羅伯特 2026-11-29）
   const streakAmber = STREAK_SESSIONS >= 2 ? MEMBERS.filter(m => (STREAK[m.id] || 0) === 2) : [];
+  // 黃燈名單標出「下一場已經報名」的人，幹部就知道哪些人不用再催（羅伯特 2026-12-27）
+  // 活動當天整天都還算「這一場」，隔天才換下一場
+  const nextMonthly = POSTS.filter(p => p.kind === "monthly" && p.event_at && new Date(p.event_at) > Date.now() - 864e5)
+    .sort((a, b) => new Date(a.event_at) - new Date(b.event_at))[0];
+  let signedNext = null;
+  if(streakAmber.length && nextMonthly){
+    try{
+      const r = await signupApi("list", {post_id: nextMonthly.id});
+      if(r && r.ok) signedNext = new Set(r.signups.filter(x => x.status === "confirmed").map(x => x.member_id));
+    }catch(e){ console.error("黃燈名單讀報名失敗", e); }
+  }
+  const twMonth = d => new Date(d).toLocaleDateString("en-CA", {timeZone:"Asia/Taipei"}).slice(0, 7);
+  const signedLabel = !nextMonthly ? "" : twMonth(nextMonthly.event_at) === twMonth(Date.now())
+    ? "這個月有報名" : Number(twMonth(nextMonthly.event_at).slice(5)) + " 月有報名";
   const leavePending = madmin ? (madmin.leave_pending || 0) : 0;
   // ⛔ 後端還沒部署新版時 member_admin 沒有 fees 欄位 → 這裡曾經拋錯讓整頁卡在「載入中」（2026-09-14）
   const unpaid = (madmin && madmin.fees) ? madmin.list.filter(m => m.status === null && !madmin.fees.some(f => f.member_id === m.id)).length : null;
@@ -2555,7 +2570,8 @@ async function renderAdmin(){
     ${streakAmber.length ? `<div class="card admincard" style="margin-top:10px;border-color:#e8d29a">
       <div class="arow" style="cursor:default"><span style="color:#8a6200;font-weight:800">🟡 連續 2 次沒來月例會——請幹部主動提醒</span></div>
       <div class="arow" style="cursor:default"><span class="mnote">提醒內容：下一場再沒來、也沒有上網站請假，就會亮紅燈請退。不能來請到「我的 → 請假申請」。</span></div>
-      ${streakAmber.map(m => `<div class="arow" onclick="openMember(${m.id})"><span>${esc(m.name)}</span><span class="mnote">連續 2 次　›</span></div>`).join("")}
+      ${nextMonthly && !signedNext ? `<div class="arow" style="cursor:default"><span class="mnote" style="color:#b4261a">報名資料沒讀到，請按右上角「重新整理」</span></div>` : ""}
+      ${streakAmber.map(m => `<div class="arow" onclick="openMember(${m.id})"><span>${esc(m.name)}</span>${signedNext && signedNext.has(m.id) ? `<span class="stag green">${signedLabel}</span>` : ""}<span class="mnote">連續 2 次　›</span></div>`).join("")}
     </div>` : ""}
 
     ${monthly ? `<div class="sec" style="margin-top:22px"><h2>${esc(monthly.title)}</h2></div>
