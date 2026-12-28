@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>TC8 年度問卷結果</title>
+<style>
+:root{--navy:#15296B;--blue:#1E40A0;--or:#cf5413;--bg:#e8f0fa;--tx:#16181d;--mu:#4d5563;--ln:#c9d3e3;--chip:#eef2fb}
+*{box-sizing:border-box;margin:0}
+body{font:19px/1.65 'PingFang TC','Noto Sans TC',sans-serif;background:var(--bg);color:var(--tx);padding-bottom:110px}
+button,textarea{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+header .w{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+header img{width:56px;height:56px}header b{font-size:22px;line-height:1.35}
+nav{background:#fff;border-bottom:1px solid var(--ln)}
+nav .w{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:10px;padding-bottom:10px}
+nav button{border:0;background:none;border-top:5px solid var(--ln);padding:6px 0 0;font-size:16px;color:var(--mu);cursor:pointer}
+nav button.on{border-color:var(--or);color:var(--navy);font-weight:700}nav button.ok{border-color:var(--blue)}
+h1{font-size:30px;line-height:1.4;margin:26px 0 8px;color:var(--navy)}
+.lead{margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:21px;line-height:1.5}.hint{font-size:16px;color:var(--mu)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #e2e7ef;margin-top:12px}
+.row+.row{margin-top:0}.row small{display:block;font-size:16px;color:var(--mu)}
+.sc{display:flex;gap:6px;flex:none}
+.sc button{width:46px;height:46px;border-radius:10px;border:1px solid #8795ad;background:#fff;cursor:pointer}
+.sc button.na{width:78px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips button,.pill{border:1px solid #8795ad;background:#fff;border-radius:24px;padding:8px 17px;cursor:pointer;text-align:left}
+.pill{font-size:16px;padding:6px 14px}
+.on1,.sc button.on1,.chips button.on1,.pill.on1{background:var(--blue);border-color:var(--blue);color:#fff}
+textarea{width:100%;min-height:110px;border:1px solid #8795ad;border-radius:10px;padding:12px;margin-top:12px;resize:vertical;background:#fff}
+.anon{background:#fff;border-left:6px solid var(--or);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln)}
+footer .w{display:flex;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+footer button{height:50px;border-radius:25px;padding:0 28px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-weight:700}
+footer .go{background:var(--or);border-color:var(--or);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:3px solid #f2a46f;outline-offset:2px}
+@media(max-width:640px){.row{flex-direction:column;align-items:stretch}.sc button{flex:1;width:auto}.sc button.na{flex:1.7;width:auto}nav button{font-size:15px}h1{font-size:27px}}
+
+body{padding-bottom:40px}.b{padding:9px 0;border-top:1px solid #e2e7ef}.b div:first-child{display:flex;justify-content:space-between;gap:12px}
+.bar{height:10px;border-radius:5px;background:var(--chip);margin-top:4px}.bar i{display:block;height:100%;border-radius:5px;background:var(--blue)}
+.say{border-top:1px solid #e2e7ef;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}header .w a{margin-left:auto;border:1px solid #fff;border-radius:20px;padding:5px 16px;font-size:16px;color:#fff;text-decoration:none;white-space:nowrap}
+</style></head><body>
+<header><div class="w"><img src="logo.png" alt="TC8"><b>年度問卷結果</b><a href="../app.html#me">回 TC8 網站</a></div></header>
+<nav><div class="w" id="nav"></div></nav><main class="w" id="m"><h1>載入中…</h1></main>
+<script src="questions.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let R,S=0;const say=t=>$('m').innerHTML=`<h1>${t}</h1>`;
+const line=(n,sub,right,p)=>`<div class="b"><div><span>${esc(n)}${sub?`<br><span class="hint">${esc(sub)}</span>`:''}</span><b style="flex:none">${right}</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
+const avg=(k,n,sub)=>{const t=R.tally[k]||{};let c=0,s=0;for(let v=1;v<=5;v++){c+=t[v]||0;s+=v*(t[v]||0)}return line(n,sub,c?`${(s/c).toFixed(1)} 分　${c} 人`:'還沒有人評分',c?s/c*20:0)};
+const bars=(k,t,o)=>{const y=R.tally[k]||{};return`<div class="card"><h2>${t}</h2>${(o||Object.keys(y)).map(x=>[x,y[x]||0]).sort((a,b)=>b[1]-a[1]).map(([x,c])=>line(x,'',`${c} 人　${Math.round(c/R.count*100)}%`,c/R.count*100)).join('')}</div>`};
+const q=k=>bars(k,Q[k][0],Q[k][3]);
+const txt=k=>`<div class="card"><h2>${k.startsWith('t_d_')?Q[k.slice(2)][0]+'：想學得更細的':TXT[k][0]}</h2>${(R.texts[k]||[]).map(x=>`<div class="say">${esc(x)}</div>`).join('')||'<div class="say">還沒有人寫</div>'}</div>`;
+const byInd=()=>Object.entries(R.by_ind||{}).map(([n,g])=>`<div class="card"><h2>${esc(n)}最想學</h2><div class="hint">${g.count} 人</div>${Object.entries(g.want).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([x,c])=>line(x,'',`${c} 人`,c/g.count*100)).join('')}</div>`).join('');
+const P=[()=>q('ind')+`<div class="card"><h2>${YEAR[1]}</h2>${avg(YEAR[0],'平均')}${[5,4,3,2,1].map(v=>{const c=(R.tally.year||{})[v]||0;return line(v+' 分','',c+' 人',c/R.count*100)}).join('')}</div><div class="card"><h2>各個項目</h2>${OVER.map(([k,n])=>avg(k,n)).join('')}</div>`+txt('t_like'),
+()=>['lack','level','ailack'].map(q).join('')+txt('t_lack'),
+()=>(R.tally.top3?bars('top3','最想要的 3 個'):'')+byInd()+DIR.map(k=>q(k)+((R.texts['t_'+k]||[]).length?txt('t_'+k):'')).join('')+['t_time','t_goal','t_dir'].map(txt).join(''),
+()=>['how','mix','freq','day'].map(q).join('')+txt('t_how'),
+()=>['rule','adj','come'].map(q).join('')+txt('t_last')];
+function draw(){$('nav').innerHTML=STEPS.map((s,i)=>`<button data-go="${i}" class="${i===S?'on':''}">${s}</button>`).join('');$('m').innerHTML=`<h1>${STEPS[S]}</h1><p class="lead">共收到 ${R.count} 份</p>`+P[S]();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){S=+b.dataset.go;draw()}});
+(async()=>{let t;try{t=localStorage.getItem('tc8_token')}catch(e){}
+ if(!t)return say('請先在 TC8 網站登入');
+ try{const r=await(await fetch(SURVEY_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'results'})})).json();
+  if(!r.ok)return say(r.error==='FORBIDDEN'?'這一頁只有幹部看得到':'讀不到資料，請重新整理');
+  R=r;if(!r.tally)return say(`目前收到 ${r.count} 份，滿 ${r.min} 份就會顯示結果`);draw()}catch(e){say('讀不到資料，請重新整理')}})();
+</script></body></html>

@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>TC8 2026 年度意見調查</title>
+<style>
+:root{--navy:#15296B;--blue:#1E40A0;--or:#cf5413;--bg:#e8f0fa;--tx:#16181d;--mu:#4d5563;--ln:#c9d3e3;--chip:#eef2fb}
+*{box-sizing:border-box;margin:0}
+body{font:19px/1.65 'PingFang TC','Noto Sans TC',sans-serif;background:var(--bg);color:var(--tx);padding-bottom:110px}
+button,textarea{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+header .w{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+header img{width:56px;height:56px}header b{font-size:22px;line-height:1.35}
+nav{background:#fff;border-bottom:1px solid var(--ln)}
+nav .w{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:10px;padding-bottom:10px}
+nav button{border:0;background:none;border-top:5px solid var(--ln);padding:6px 0 0;font-size:16px;color:var(--mu);cursor:pointer}
+nav button.on{border-color:var(--or);color:var(--navy);font-weight:700}nav button.ok{border-color:var(--blue)}
+h1{font-size:30px;line-height:1.4;margin:26px 0 8px;color:var(--navy)}
+.lead{margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:21px;line-height:1.5}.hint{font-size:16px;color:var(--mu)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #e2e7ef;margin-top:12px}
+.row+.row{margin-top:0}.row small{display:block;font-size:16px;color:var(--mu)}
+.sc{display:flex;gap:6px;flex:none}
+.sc button{width:46px;height:46px;border-radius:10px;border:1px solid #8795ad;background:#fff;cursor:pointer}
+.sc button.na{width:78px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips button,.pill{border:1px solid #8795ad;background:#fff;border-radius:24px;padding:8px 17px;cursor:pointer;text-align:left}
+.pill{font-size:16px;padding:6px 14px}
+.on1,.sc button.on1,.chips button.on1,.pill.on1{background:var(--blue);border-color:var(--blue);color:#fff}
+textarea{width:100%;min-height:110px;border:1px solid #8795ad;border-radius:10px;padding:12px;margin-top:12px;resize:vertical;background:#fff}
+.anon{background:#fff;border-left:6px solid var(--or);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln)}
+footer .w{display:flex;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+footer button{height:50px;border-radius:25px;padding:0 28px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-weight:700}
+footer .go{background:var(--or);border-color:var(--or);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:3px solid #f2a46f;outline-offset:2px}
+@media(max-width:640px){.row{flex-direction:column;align-items:stretch}.sc button{flex:1;width:auto}.sc button.na{flex:1.7;width:auto}nav button{font-size:15px}h1{font-size:27px}}
+</style></head><body>
+<header><div class="w"><img src="logo.png" alt="TC8"><b>TC8 2026 年度意見調查</b></div></header>
+<nav><div class="w" id="nav"></div></nav><main class="w" id="m"></main>
+<footer><div id="err" role="alert" style="text-align:center;color:#b3261e;font-weight:700"></div><div class="w"><button id="pv">上一步</button><button id="nx" class="go"></button></div></footer>
+<script src="questions.js"></script>
+<script>
+// ── 畫面 ──
+const KEY='tc8_survey_2026';let A={},S=0;try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const score=k=>`<div class="sc" role="group">${[1,2,3,4,5].map(n=>`<button data-s="${k}" data-v="${n}" class="${A[k]===n?'on1':''}" aria-pressed="${A[k]===n}" aria-label="${n} 分">${n}</button>`).join('')}</div>`;
+const pick=(k,o,m)=>o.map(x=>{const on=m?(A[k]||[]).includes(x):A[k]===x;return`<button data-p="${k}" data-m="${m}" data-v="${esc(x)}" class="${on?'on1':''}" aria-pressed="${on}">${esc(x)}</button>`}).join('');
+const q=(k,more)=>{const[t,h,m,o]=Q[k];return`<div class="card"><h2>${t}</h2>${h?`<div class="hint">${h}</div>`:''}<div class="chips">${pick(k,o,m)}</div>${more?`<div style="margin-top:18px">${TXT[more][0]}</div><div class="hint">${TXT[more][1]}</div>${box(more)}`:''}</div>`};
+const box=k=>`<textarea data-t="${k}" maxlength="1000" aria-label="${TXT[k][0]}">${esc(A[k]||'')}</textarea>`;
+const txt=k=>`<div class="card"><h2>${TXT[k][0]}</h2><div class="hint">${TXT[k][1]}</div>${box(k)}</div>`;
+const chosen=()=>DIR.flatMap(k=>A[k]||[]);
+const top3=()=>{const c=chosen();A.top3=(A.top3||[]).filter(x=>c.includes(x));return c.length>3?`<div class="card" id="t3"><h2>從你勾的裡面，選最想要的 3 個</h2><div class="hint">已選 ${A.top3.length} 個</div><div class="chips">${pick('top3',c,1)}</div></div>`:''};
+const P=[
+()=>`<h1><span style="display:inline-block">謝謝你，</span><span style="display:inline-block">陪 TC8 走過 2026 年</span></h1><p class="lead">謝謝每一位上台分享、報名參加、幫忙張羅的夥伴。<br>想請你花 5 分鐘，告訴我們今年做得如何、明年想往哪裡走。</p>
+ <div class="anon"><b>這份問卷是匿名的</b><br>不用登入，答案裡不會有你的姓名和 LINE。<br>幹部只看得到統計和文字意見，不知道是誰填的。<br>寫文字時，請不要寫到自己的名字或公司。</div>
+ ${q('ind')}<div class="card"><h2>${YEAR[1]}</h2><div class="hint">${YEAR[2]}</div><div style="margin-top:14px">${score(YEAR[0])}</div></div>
+ <div class="card"><h2>再細一點，這些項目你給幾分？</h2>${OVER.map(([k,n])=>`<div class="row"><div>${n}</div>${score(k)}</div>`).join('')}</div>${txt('t_like')}`,
+()=>`<h1>你覺得還缺什麼？</h1>${q('lack')}${q('level')}${q('ailack')}${txt('t_lack')}`,
+()=>`<h1>2027 年，你想多一些什麼？</h1><p class="lead">有興趣的都可以勾。<br>想學得更細的，直接寫在每一類下面，寫短短一句也可以。</p>${DIR.map(k=>q(k,'t_'+k)).join('')}<div id="t3w">${top3()}</div>${['t_time','t_goal','t_dir'].map(txt).join('')}`,
+()=>`<h1>2027 年，你希望怎麼進行？</h1>${['how','mix','freq','day'].map(k=>q(k)).join('')}${txt('t_how')}`,
+()=>`<h1>關於出席，想聽你的想法</h1><div class="card"><h2>現在的規則</h2>連續三次月例會沒到，也沒有請假，就退出分會。<br>希望把位置留給願意參與的人，讓夥伴之間更熟、互動更多。</div>${['rule','adj','come'].map(k=>q(k)).join('')}${txt('t_last')}`];
+// 隨機碼只留在這台裝置，用來修改或刪除自己那份
+const ID=KEY+'_id',SENT=KEY+'_sent';
+const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+let myKey=store(ID);if(!myKey){myKey=crypto.randomUUID();store(ID,myKey)}
+async function call(action){const r=await fetch(SURVEY_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,key:myKey,answers:action==='submit'?A:undefined})});const j=await r.json();if(!j.ok)throw new Error(j.message||'');}
+function done(t,p,own){$('nav').parentElement.style.display=document.querySelector('footer').style.display='none';$('m').innerHTML=`<h1>${t}</h1><p class="lead">${p}</p>${own?'<div class="chips"><button id="ed">修改我的答案</button><button id="rm">刪除我的答案</button></div><p id="msg" role="status" style="margin-top:14px"></p>':''}`;scrollTo(0,0)}
+const thanks=()=>done('收到了，謝謝你','你的意見會用來安排 2027 年的 TC8。<br>想修改的話，用同一台裝置再打開這個連結就可以。',1);
+async function send(b){if(!Object.values(A).some(v=>v===0||(v&&v.length!==0))){$('err').textContent='還沒有填任何一題';return}
+ b.disabled=true;b.textContent='送出中…';$('err').textContent='';
+ try{await call('submit');store(SENT,'1');thanks()}catch(e){$('err').textContent=e.message&&/[\u4e00-\u9fff]/.test(e.message)?e.message:'沒有送出去，請檢查網路再按一次';b.textContent='送出'}b.disabled=false}
+function draw(top){$('nav').parentElement.style.display=document.querySelector('footer').style.display='';$('nav').innerHTML=STEPS.map((s,i)=>`<button data-go="${i}" class="${i===S?'on':i<S?'ok':''}">${s}</button>`).join('');
+ $('m').innerHTML=P[S]();$('err').textContent='';$('pv').style.visibility=S?'visible':'hidden';$('nx').textContent=S<4?'下一步':'送出';if(top)scrollTo(0,0)}
+const mark=(sel,f)=>document.querySelectorAll(sel).forEach(b=>{const on=f(b);b.classList.toggle('on1',on);b.setAttribute('aria-pressed',on)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){S=+d.go;return draw(1)}
+ if(d.s){const v=+d.v;if(A[d.s]===v)delete A[d.s];else A[d.s]=v;mark(`[data-s=${d.s}]`,x=>A[d.s]===+x.dataset.v);return save()}
+ if(d.p){const k=d.p,v=d.v;
+  if(d.m==='1'){let a=A[k]||[];const none=['都很好，沒有缺','我目前都夠用','照現在的規則就好'];
+   if(a.includes(v))a=a.filter(x=>x!==v);else if(k==='top3'&&a.length>=3)return;else a=none.includes(v)?[v]:[...a.filter(x=>!none.includes(x)),v];
+   A[k]=a;mark(`[data-p=${k}]`,x=>a.includes(x.dataset.v))}
+  else{A[k]=A[k]===v?undefined:v;mark(`[data-p=${k}]`,x=>A[k]===x.dataset.v)}
+  if(DIR.includes(k)||k==='top3')$('t3w').innerHTML=top3();return save()}
+ if(b.id==='pv'){S--;draw(1)}
+ if(b.id==='nx'){if(S<4){S++;return draw(1)}
+  return send(b)}
+ if(b.id==='ed'){S=0;draw(1)}
+ if(b.id==='rm'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='確定刪除';return}
+  b.disabled=true;call('remove').then(()=>{A={};store(KEY,null);store(SENT,null);done('已經刪除','你的答案已經從系統刪掉了。')}).catch(()=>{b.disabled=false;$('msg').textContent='沒有刪除成功，請再按一次'})}});
+document.addEventListener('input',e=>{const k=e.target.dataset.t;if(k){A[k]=e.target.value;save()}});
+store(SENT)?thanks():draw();
+</script></body></html>
