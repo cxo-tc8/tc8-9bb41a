@@ -68,11 +68,13 @@ function report(){
  const it=OVER.map(([k,n])=>[k,n,mean(k)]).filter(x=>x[2]!==null).sort((a,b)=>b[2]-a[2]),y=mean('year');
  const low=it.filter(x=>x[0]!=='o_meal').pop(),want=rank(DIR),lack=rank('lack').filter(x=>x[0]!=='都很好，沒有缺')[0],day=rank('day')[0],how=rank('how')[0],adj=rank('adj').filter(x=>x[0]!=='照現在的規則就好')[0];
  const ru=R.tally.rule||{},no=(ru['不認同']||0)+(ru['方向認同，但做法要調整']||0),all=Object.values(ru).reduce((a,b)=>a+b,0);
- const ask=[low&&`「${low[1]}」分數最低，平均 ${low[2].toFixed(1)} 分。明年可以怎麼改？`,lack&&`${lack[1]} 人覺得「${lack[0]}」。我們先做哪一件事？`,want[0]&&`最多人想學「${want[0][0]}」${want[1]?`，再來是「${want[1][0]}」`:''}。誰可以來帶？`,how&&`最多人喜歡「${how[0]}」${day?`，最多人能來的時間是「${day[0]}」`:''}。明年要不要這樣排？`,all&&`${all} 人回答出席規則，${ru['認同']||0} 人認同，${no} 人不認同或希望調整。${no&&adj?`要不要加入「${adj[0]}」？`:'要不要照現在的規則走？'}`].filter(Boolean);
+ const same=it.length&&it[0][2]===it[it.length-1][2];
+ const ask=[low&&!same&&`「${low[1]}」分數最低，平均 ${low[2].toFixed(1)} 分。明年可以怎麼改？`,lack&&`${lack[1]} 人覺得「${lack[0]}」。我們先做哪一件事？`,want[0]&&`最多人想學「${want[0][0]}」${want[1]?`，再來是「${want[1][0]}」`:''}。誰可以來帶？`,how&&`最多人喜歡「${how[0]}」${day?`，最多人能來的時間是「${day[0]}」`:''}。明年要不要這樣排？`,all&&`${all} 人回答出席規則，${ru['認同']||0} 人認同，${no} 人不認同或希望調整。${no&&adj?`要不要加入「${adj[0]}」？`:'要不要照現在的規則走？'}`].filter(Boolean);
  $('nav').parentElement.style.display='none';
  $('m').innerHTML=`<div class="rp"><h1>TC8 2026 年度意見調查報告</h1><p class="lead">共收到 ${R.count} 份匿名問卷</p><button class="act" id="pr">列印或存成 PDF</button><button class="act sub" id="bk">看詳細結果</button>
  <div class="card"><h2>一起討論的問題</h2><ol>${ask.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
- <div class="card"><h2>今年的例會安排，大家給 ${y===null?'－':y.toFixed(1)} 分</h2><div class="hint">1 分最低，10 分最高。下面由高到低排列</div>${it.map(([k,n,v])=>line(n,k==='o_meal'?'明年沒有了':'',v.toFixed(1)+' 分',v*10)).join('')}</div>
+ <div class="card"><h2>整體滿意度</h2><div class="hint">題目：${YEAR[1]}　${YEAR[2]}</div>${avg('year','這一題的平均')}</div>
+ <div class="card"><h2>8 個項目的平均：${it.length?(it.reduce((t,x)=>t+x[2],0)/it.length).toFixed(1)+' 分':'還沒有人評分'}</h2><div class="hint">每個項目分開打分，由高到低排列。${YEAR[2]}</div>${it.map(([k,n,v])=>line(n,k==='o_meal'?'明年沒有了':'',v.toFixed(1)+' 分',v*10)).join('')}</div>
  ${list('大家覺得最缺什麼','lack',5)}${list('分享內容的難度','level',6)}${list('AI 方面最缺什麼','ailack',5)}${list('2027 年最想學的 10 個主題',DIR,10)}
  ${Object.entries(R.by_ind||{}).map(([n,g])=>`<div class="card"><h2>${esc(n)}最想學</h2><div class="hint">${g.count} 人填寫</div>${Object.entries(g.want).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x,c])=>line(x,'',`${c} 人`,c/g.count*100)).join('')}</div>`).join('')}
  ${list('喜歡的進行方式','how',5)}${list('時間怎麼分','mix',4)}${list('多久聚一次','freq',4)}${list('比較能來的時間','day',7)}${list('連續三次未到，就退出分會','rule',4)}${list('大家建議的做法','adj',7)}${list('什麼會讓大家更願意來','come',5)}
