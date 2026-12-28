@@ -55,7 +55,7 @@ const chosen=()=>DIR.flatMap(k=>A[k]||[]);
 const top3=()=>{const c=chosen();A.top3=(A.top3||[]).filter(x=>c.includes(x));return c.length>3?`<div class="card" id="t3"><h2>從你勾的裡面，選最想要的 3 個</h2><div class="hint">已選 ${A.top3.length} 個</div><div class="chips">${pick('top3',c,1)}</div></div>`:''};
 const P=[
 ()=>`<h1><span style="display:inline-block">謝謝你，</span><span style="display:inline-block">陪 TC8 走過 2026 年</span></h1><p class="lead">謝謝每一位上台分享、報名參加、幫忙張羅的夥伴。<br>想請你花 5 分鐘，告訴我們今年做得如何、明年想往哪裡走。</p>
- <div class="anon"><b>這份問卷是匿名的</b><br>不用登入，答案裡不會有你的姓名和 LINE。<br>幹部只看得到統計和文字意見，不知道是誰填的。<br>寫文字時，請不要寫到自己的名字或公司。</div>
+ <div class="anon"><b>這份問卷不記名</b><br>不用登入，答案裡不會有你的姓名和 LINE。<br>幹部只看得到統計和文字意見，不知道是誰填的。<br>寫文字時，請不要寫到自己的名字或公司。</div>
  ${q('ind')}<div class="card"><h2>${YEAR[1]}</h2><div class="hint">${YEAR[2]}</div><div style="margin-top:14px">${score(YEAR[0])}</div></div>
  <div class="card"><h2>再細一點，這些項目你給幾分？</h2><div class="hint">${YEAR[2]}</div>${OVER.map(([k,n,t])=>`<div class="row"><div>${n}${t?`<small>${t}</small>`:''}</div>${score(k)}</div>`).join('')}</div>${txt('t_like')}`,
 ()=>`<h1>你覺得還缺什麼？</h1>${q('lack')}${q('level')}${q('ailack')}${txt('t_lack')}`,
