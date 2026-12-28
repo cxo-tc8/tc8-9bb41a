@@ -891,7 +891,7 @@ a.btn{text-decoration:none}
 <main class="wrap view" id="v-ndetail"></main>
 <main class="wrap view" id="v-help"></main>
 
-<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-28 15:24</div>
+<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-28 15:25</div>
 <nav class="nav" role="navigation">
   <div class="brand">
     <img src="logo.png" alt="CXO TC8" width="72" height="72">
@@ -909,7 +909,6 @@ a.btn{text-decoration:none}
   <div class="navsep" id="nav-sep" style="display:none"></div>
   <button data-v="admin" id="nav-admin" class="deskonly" style="display:none"><svg class="ic" width="21" height="21"><use href="#i-shield"/></svg>分會管理</button>
   <button data-v="decks" id="nav-decks" class="deskonly" style="display:none"><svg class="ic" width="21" height="21"><use href="#i-form"/></svg>月會簡報</button>
-  <button data-v="survey" id="nav-survey" class="deskonly" style="display:none"><svg class="ic" width="21" height="21"><use href="#i-form"/></svg>問卷結果</button>
 </nav>
 
 <script>
@@ -2505,6 +2504,14 @@ async function approveBuy(id, reject){
 // ⛔ 這裡只是入口，每一項的權限仍由各自的 Edge Function 把關——
 //    藏起來的按鈕擋不住任何人，真正的門在後端。
 let ADMIN_STAT = null;
+async function surveyCount(){
+  try{
+    const r = await (await fetch(SB+"/functions/v1/survey", {method:"POST",
+      headers:{"Content-Type":"application/json", Authorization:"Bearer "+token()}, body:JSON.stringify({action:"results"})})).json();
+    if(el("sv_count")) el("sv_count").textContent = !r.ok ? "份數讀不到，請重新整理"
+      : r.count < r.min ? `收到 ${r.count} 份，滿 ${r.min} 份就能看結果` : `收到 ${r.count} 份`;
+  }catch(e){ if(el("sv_count")) el("sv_count").textContent = "份數讀不到，請重新整理"; }
+}
 async function renderAdmin(){
   if(!isOfficer()){
     el("v-admin").innerHTML = `<div class="card"><div class="empty">這一頁只有幹部看得到</div></div>`;
@@ -2554,6 +2561,11 @@ async function renderAdmin(){
 
   el("v-admin").innerHTML = `
     <div class="sec"><h2>分會管理</h2><span class="more" onclick="renderAdmin()">重新整理</span></div>
+
+    <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px;margin-bottom:14px">
+      <div><div style="font-size:1.2rem;font-weight:700">2026 年度問卷</div><div id="sv_count" style="font-size:1rem;color:var(--muted)">讀取份數中…</div></div>
+      <button class="btn" style="background:var(--orange-dark);color:#fff;font-size:1.05rem" onclick="location.href='survey/results.html'">看問卷結果</button>
+    </div>
 
     <div class="bstat" style="margin-top:0">
       <div class="${bad.length ? "warn" : ""}"><b>${bad.length}</b><span>需要關心的夥伴</span></div>
@@ -2606,6 +2618,7 @@ async function renderAdmin(){
         <span class="mnote">${x.score} 分　臨時取消 ${x.late_count} 次</span></div>`).join("")}
       ${bad.length > 8 ? `<div class="arow" onclick="openCreditAll()"><span class="mnote">還有 ${bad.length - 8} 位…</span><span class="ago">›</span></div>` : ""}
     </div>` : ""}`;
+  surveyCount();
 }
 
 // ── 月會簡報（每月一份網頁簡報，放在 decks/YYYYMM/）─────────
@@ -3655,7 +3668,6 @@ function syncAdminNav(){
   b.style.display = isOfficer() ? "" : "none";
   if(sep) sep.style.display = isOfficer() ? "" : "none";
   if(el("nav-decks")) el("nav-decks").style.display = b.style.display;
-  if(el("nav-survey")) el("nav-survey").style.display = b.style.display;
 }
 // 點圖放大。⛔ 不用 window.open：LINE 內建瀏覽器會擋開新分頁，
 //    而且跳出去之後使用者要按上一頁才回得來。
@@ -3730,7 +3742,6 @@ const DRAWER_ITEMS = [
   ["help",    "i-form",   "使用說明", false],
   ["admin",   "i-shield", "分會管理", true],
   ["decks",   "i-form",   "月會簡報", true],
-  ["survey",  "i-form",   "問卷結果", true],
 ];
 function openDrawer(){
   el("drawerlist").innerHTML = DRAWER_ITEMS
@@ -3756,7 +3767,6 @@ function closeDrawer(){
 function goFromDrawer(v){ closeDrawer(); go(v); }
 
 function go(v, btn){
-  if(v === "survey"){ location.href = "survey/results.html"; return; }   // 問卷結果是獨立頁
   // 餐點管理還有沒存的變更就要離開：先問一聲（返回鍵、側欄、底部導覽都走這裡）
   // ⚠️ openMeals 自己也會呼叫 go("form")：只有「離開表單頁」才算離開，不然草稿一畫好就被清掉
   if(v !== "form"){
@@ -4001,10 +4011,6 @@ function officerBlock(){
       <div class="menurow" onclick="openCxoList()">
         <svg class="ic" width="19" height="19" style="color:var(--orange)"><use href="#i-people"/></svg>
         <div class="t">CXO 夥伴</div>
-        <svg class="go" width="18" height="18"><use href="#i-go"/></svg></div>
-      <div class="menurow" onclick="location.href='survey/results.html'">
-        <svg class="ic" width="19" height="19" style="color:var(--orange)"><use href="#i-form"/></svg>
-        <div class="t">2026 年度問卷結果</div>
         <svg class="go" width="18" height="18"><use href="#i-go"/></svg></div>
       ${[["monthly","發布月例會"],["notice","發布公告"],["survey","放一份問卷"],["event","發布小活動"]]
         .map(([k,l])=>`<div class="menurow" onclick="openPost('${k}')">
