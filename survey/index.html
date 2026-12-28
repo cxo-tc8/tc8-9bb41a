@@ -22,7 +22,9 @@ h2{font-size:21px;line-height:1.5}.hint{font-size:16px;color:var(--mu)}
 .row+.row{margin-top:0}.row small{display:block;font-size:16px;color:var(--mu)}
 .sc{display:flex;gap:6px;flex:none}
 .sc button{width:46px;height:46px;border-radius:10px;border:1px solid #8795ad;background:#fff;cursor:pointer}
-.sc button.na{width:78px;font-size:16px}
+.sw{width:max-content;flex:none}
+.sl{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:16px;font-weight:700;color:var(--navy);white-space:nowrap}
+.sl svg{display:block;flex:none}.sl .wd{flex:1;min-width:0;height:24px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .chips button,.pill{border:1px solid #8795ad;background:#fff;border-radius:24px;padding:8px 17px;cursor:pointer;text-align:left}
 .pill{font-size:16px;padding:6px 14px}
@@ -34,9 +36,10 @@ footer .w{display:flex;justify-content:space-between;gap:12px;padding-top:12px;p
 footer button{height:50px;border-radius:25px;padding:0 28px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-weight:700}
 footer .go{background:var(--or);border-color:var(--or);color:#fff}
 button:focus-visible,textarea:focus-visible{outline:3px solid #f2a46f;outline-offset:2px}
-@media(max-width:860px){.sc{display:grid;grid-template-columns:repeat(5,1fr)}.sc button{width:auto}.row{flex-direction:column;align-items:stretch}}
-@media(max-width:640px){.row{flex-direction:column;align-items:stretch}.sc button{flex:1;width:auto}.sc button.na{flex:1.7;width:auto}nav button{font-size:15px}h1{font-size:27px}}
+@media(max-width:860px){.sw{width:auto}.sc{display:grid;grid-template-columns:repeat(10,1fr)}.sc button{width:auto;min-width:0;padding:0}.row{flex-direction:column;align-items:stretch}}
+@media(max-width:640px){.row{flex-direction:column;align-items:stretch}.sc{gap:4px}.sc button{height:52px;border-radius:8px}.w{padding:0 12px}.card{padding:18px 12px}nav button{font-size:15px}h1{font-size:27px}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="gd"><stop offset="0" stop-color="#c9d3e3"/><stop offset="1" stop-color="#1E40A0"/></linearGradient></svg>
 <header><div class="w"><img src="logo.png" alt="TC8"><b>TC8 2026 年度意見調查</b></div></header>
 <nav><div class="w" id="nav"></div></nav><main class="w" id="m"></main>
 <footer><div id="err" role="alert" style="text-align:center;color:#b3261e;font-weight:700"></div><div class="w"><button id="pv">上一步</button><button id="nx" class="go"></button></div></footer>
@@ -46,7 +49,10 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #f2a46f;outline-of
 const KEY='tc8_survey_2026_v2';let A={},S=0;try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
-const score=k=>`<div class="sc" role="group">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-s="${k}" data-v="${n}" class="${A[k]===n?'on1':''}" aria-pressed="${A[k]===n}" aria-label="${n} 分">${n}</button>`).join('')}</div>`;
+// 評分圖示：哭臉→由低到高的斜坡→笑臉，和下面 1～10 同方向
+const face=m=>`<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="11"/><path d="M9 10v.5M17 10v.5${m}"/></svg>`;
+const scale=`<div class="sl">${face('M8.5 18.5q4.5-4.5 9 0')}<span>1 分最低</span><svg class="wd" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22L100 2V24H0z" fill="url(#gd)"/></svg><span>10 分最高</span>${face('M8 15.5q5 5.5 10 0')}</div>`;
+const score=k=>`<div class="sw">${scale}<div class="sc" role="group">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-s="${k}" data-v="${n}" class="${A[k]===n?'on1':''}" aria-pressed="${A[k]===n}" aria-label="${n} 分">${n}</button>`).join('')}</div></div>`;
 const pick=(k,o,m)=>o.map(x=>{const on=m?(A[k]||[]).includes(x):A[k]===x;return`<button data-p="${k}" data-m="${m}" data-v="${esc(x)}" class="${on?'on1':''}" aria-pressed="${on}">${esc(x)}</button>`}).join('');
 const q=(k,more)=>{const[t,h,m,o]=Q[k];return`<div class="card"><h2>${t}</h2>${h?`<div class="hint">${h}</div>`:''}<div class="chips">${pick(k,o,m)}</div>${more?`<div style="margin-top:18px">${TXT[more][0]}</div><div class="hint">${TXT[more][1]}</div>${box(more)}`:''}</div>`};
 const box=k=>`<textarea data-t="${k}" maxlength="1000" aria-label="${TXT[k][0]}">${esc(A[k]||'')}</textarea>`;
@@ -56,8 +62,8 @@ const top3=()=>{const c=chosen();A.top3=(A.top3||[]).filter(x=>c.includes(x));re
 const P=[
 ()=>`<h1><span style="display:inline-block">謝謝你，</span><span style="display:inline-block">陪 TC8 走過 2026 年</span></h1><p class="lead">謝謝每一位上台分享、報名參加、幫忙張羅的夥伴。<br>想請你花 5 分鐘，告訴我們今年做得如何、明年想往哪裡走。</p>
  <div class="anon"><b>這份問卷不記名</b><br>不用登入，答案裡不會有你的姓名和 LINE。<br>幹部只看得到統計和文字意見，不知道是誰填的。<br>寫文字時，請不要寫到自己的名字或公司。</div>
- ${q('ind')}<div class="card"><h2>${YEAR[1]}</h2><div class="hint">${YEAR[2]}</div><div style="margin-top:14px">${score(YEAR[0])}</div></div>
- <div class="card"><h2>再細一點，這些項目你給幾分？</h2><div class="hint">${YEAR[2]}</div>${OVER.map(([k,n,t])=>`<div class="row"><div>${n}${t?`<small>${t}</small>`:''}</div>${score(k)}</div>`).join('')}</div>${txt('t_like')}`,
+ ${q('ind')}<div class="card"><h2>${YEAR[1]}</h2><div style="margin-top:14px">${score(YEAR[0])}</div></div>
+ <div class="card"><h2>再細一點，這些項目你給幾分？</h2>${OVER.map(([k,n,t])=>`<div class="row"><div>${n}${t?`<small>${t}</small>`:''}</div>${score(k)}</div>`).join('')}</div>${txt('t_like')}`,
 ()=>`<h1>你覺得還缺什麼？</h1>${q('lack')}${q('level')}${q('ailack')}${txt('t_lack')}`,
 ()=>`<h1>2027 年，你想多一些什麼？</h1><p class="lead">有興趣的都可以勾。<br>想學得更細的，直接寫在每一類下面，寫短短一句也可以。</p>${DIR.map(k=>q(k,'t_'+k)).join('')}<div id="t3w">${top3()}</div>${['t_time','t_goal','t_dir'].map(txt).join('')}`,
 ()=>`<h1>2027 年，你希望怎麼進行？</h1>${['how','mix','freq','day'].map(k=>q(k)).join('')}${txt('t_how')}`,
