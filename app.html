@@ -891,7 +891,7 @@ a.btn{text-decoration:none}
 <main class="wrap view" id="v-ndetail"></main>
 <main class="wrap view" id="v-help"></main>
 
-<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-28 15:25</div>
+<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-28 15:28</div>
 <nav class="nav" role="navigation">
   <div class="brand">
     <img src="logo.png" alt="CXO TC8" width="72" height="72">
@@ -2509,6 +2509,7 @@ async function surveyCount(){
     const r = await (await fetch(SB+"/functions/v1/survey", {method:"POST",
       headers:{"Content-Type":"application/json", Authorization:"Bearer "+token()}, body:JSON.stringify({action:"results"})})).json();
     if(el("sv_count")) el("sv_count").textContent = !r.ok ? "份數讀不到，請重新整理"
+      : r.test ? `正式收到 ${r.real} 份，滿 ${r.min} 份看正式結果。現在可以先看測試結果`
       : r.count < r.min ? `收到 ${r.count} 份，滿 ${r.min} 份就能看結果` : `收到 ${r.count} 份`;
   }catch(e){ if(el("sv_count")) el("sv_count").textContent = "份數讀不到，請重新整理"; }
 }
