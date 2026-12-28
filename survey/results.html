@@ -80,7 +80,7 @@ function report(){
 function draw(){$('nav').parentElement.style.display='';$('nav').innerHTML=STEPS.map((s,i)=>`<button data-go="${i}" class="${i===S?'on':''}">${s}</button>`).join('');$('m').innerHTML=`<h1>${STEPS[S]}</h1><p class="lead">共收到 ${R.count} 份</p><button class="act" id="go">進行分析</button>`+P[S]();scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){S=+b.dataset.go;draw()}const i=e.target.id;if(i==='go')report();if(i==='bk')draw();if(i==='pr')print()});
 (async()=>{let t;try{t=localStorage.getItem('tc8_token')}catch(e){}
- if(!t)return say('請先在 TC8 網站登入');
+ if(!t){$('m').innerHTML='<h1>請先登入 TC8 網站</h1><p class="lead">登入後，點左邊選單的「問卷結果」就會回到這裡。</p><button class="act" onclick="location.href=\'../app.html#me\'">去登入</button>';return}
  try{const r=await(await fetch(SURVEY_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'results'})})).json();
   if(!r.ok)return say(r.error==='FORBIDDEN'?'這一頁只有幹部看得到':'讀不到資料，請重新整理');
   R=r;if(!r.tally)return say(`目前收到 ${r.count} 份，滿 ${r.min} 份就會顯示結果，也可以按「進行分析」`);draw()}catch(e){say('讀不到資料，請重新整理')}})();

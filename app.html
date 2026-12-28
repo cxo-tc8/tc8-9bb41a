@@ -891,7 +891,7 @@ a.btn{text-decoration:none}
 <main class="wrap view" id="v-ndetail"></main>
 <main class="wrap view" id="v-help"></main>
 
-<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-28 15:15</div>
+<div id="verline" style="text-align:center;font-size:.7rem;color:var(--muted);padding:18px 0 8px">版本 2026-12-28 15:24</div>
 <nav class="nav" role="navigation">
   <div class="brand">
     <img src="logo.png" alt="CXO TC8" width="72" height="72">
@@ -909,6 +909,7 @@ a.btn{text-decoration:none}
   <div class="navsep" id="nav-sep" style="display:none"></div>
   <button data-v="admin" id="nav-admin" class="deskonly" style="display:none"><svg class="ic" width="21" height="21"><use href="#i-shield"/></svg>分會管理</button>
   <button data-v="decks" id="nav-decks" class="deskonly" style="display:none"><svg class="ic" width="21" height="21"><use href="#i-form"/></svg>月會簡報</button>
+  <button data-v="survey" id="nav-survey" class="deskonly" style="display:none"><svg class="ic" width="21" height="21"><use href="#i-form"/></svg>問卷結果</button>
 </nav>
 
 <script>
@@ -3654,6 +3655,7 @@ function syncAdminNav(){
   b.style.display = isOfficer() ? "" : "none";
   if(sep) sep.style.display = isOfficer() ? "" : "none";
   if(el("nav-decks")) el("nav-decks").style.display = b.style.display;
+  if(el("nav-survey")) el("nav-survey").style.display = b.style.display;
 }
 // 點圖放大。⛔ 不用 window.open：LINE 內建瀏覽器會擋開新分頁，
 //    而且跳出去之後使用者要按上一頁才回得來。
@@ -3728,6 +3730,7 @@ const DRAWER_ITEMS = [
   ["help",    "i-form",   "使用說明", false],
   ["admin",   "i-shield", "分會管理", true],
   ["decks",   "i-form",   "月會簡報", true],
+  ["survey",  "i-form",   "問卷結果", true],
 ];
 function openDrawer(){
   el("drawerlist").innerHTML = DRAWER_ITEMS
@@ -3753,6 +3756,7 @@ function closeDrawer(){
 function goFromDrawer(v){ closeDrawer(); go(v); }
 
 function go(v, btn){
+  if(v === "survey"){ location.href = "survey/results.html"; return; }   // 問卷結果是獨立頁
   // 餐點管理還有沒存的變更就要離開：先問一聲（返回鍵、側欄、底部導覽都走這裡）
   // ⚠️ openMeals 自己也會呼叫 go("form")：只有「離開表單頁」才算離開，不然草稿一畫好就被清掉
   if(v !== "form"){
