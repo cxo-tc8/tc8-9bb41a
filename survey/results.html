@@ -41,6 +41,8 @@ body{padding-bottom:40px}.b{padding:9px 0;border-top:1px solid #e2e7ef}.b div:fi
 .say{border-top:1px solid #e2e7ef;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}header .w a{margin-left:auto;border:1px solid #fff;border-radius:20px;padding:5px 16px;font-size:16px;color:#fff;text-decoration:none;white-space:nowrap}
 .act{border:0;border-radius:25px;height:50px;padding:0 28px;background:var(--or);color:#fff;font-weight:700;cursor:pointer;margin:0 10px 18px 0}.act.sub{background:#fff;color:var(--blue);border:1px solid var(--blue)}
 .rp ol{padding-left:28px}.rp li{padding:5px 0}.rp .card{break-inside:avoid}
+/* 現場版：從月會簡報第 6 頁進來，投影用大字 */
+body.live .w{max-width:1100px}@media(min-width:1200px){body.live main{zoom:1.45}}body.live #bk,body.live #pr{display:none}.big{font-size:110px;line-height:1.2;font-weight:800;color:var(--or);text-align:center}.wait{text-align:center;padding:40px 20px}
 @media print{@page{size:A4;margin:12mm 14mm}header,nav,.act{display:none!important}body{background:#fff;font-size:11pt;padding:0}.card{border-color:#999;padding:10px 14px;margin-bottom:10px}h1{font-size:16.5pt;margin-top:0}h2{font-size:12pt}.hint{font-size:9pt}.bar,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body>
 <header><div class="w"><img src="logo.png" alt="TC8"><b>年度問卷結果</b><a href="../app.html#admin">回分會管理</a></div></header><div id="tst" style="display:none;background:#fff3e0;border-bottom:1px solid #e0a35c"><div class="w" style="padding-top:12px;padding-bottom:12px"></div></div>
@@ -48,6 +50,8 @@ body{padding-bottom:40px}.b{padding:9px 0;border-top:1px solid #e2e7ef}.b div:fi
 <script src="questions.js"></script>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LIVE=/^\d{6}$/.test(new URLSearchParams(location.search).get('live')||'')?new URLSearchParams(location.search).get('live'):'';
+if(LIVE){document.body.classList.add('live');const a=document.querySelector('header a');a.textContent='‹ 回簡報';a.href='../decks/'+LIVE+'/index.html#6'}
 let R,S=0;const say=t=>$('m').innerHTML=`<h1>${t}</h1>`;
 const line=(n,sub,right,p)=>`<div class="b"><div><span>${esc(n)}${sub?`<br><span class="hint">${esc(sub)}</span>`:''}</span><b style="flex:none">${right}</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
 const avg=(k,n,sub)=>{const t=R.tally[k]||{};let c=0,s=0;for(let v=1;v<=10;v++){c+=t[v]||0;s+=v*(t[v]||0)}return line(n,sub,c?`${(s/c).toFixed(1)} 分　${c} 人`:'還沒有人評分',c?s/c*10:0)};
@@ -71,7 +75,7 @@ function report(){
  const same=it.length&&it[0][2]===it[it.length-1][2];
  const ask=[low&&!same&&`「${low[1]}」分數最低，平均 ${low[2].toFixed(1)} 分。明年可以怎麼改？`,lack&&`${lack[1]} 人覺得「${lack[0]}」。我們先做哪一件事？`,want[0]&&`最多人想學「${want[0][0]}」${want[1]?`，再來是「${want[1][0]}」`:''}。誰可以來帶？`,how&&`最多人喜歡「${how[0]}」${day?`，最多人能來的時間是「${day[0]}」`:''}。明年要不要這樣排？`,all&&`${all} 人回答出席規則，${ru['認同']||0} 人認同，${no} 人不認同或希望調整。${no&&adj?`要不要加入「${adj[0]}」？`:'要不要照現在的規則走？'}`].filter(Boolean);
  $('nav').parentElement.style.display='none';
- $('m').innerHTML=`<div class="rp"><h1>TC8 2026 年度意見調查報告</h1><p class="lead">共收到 ${R.count} 份匿名問卷</p><button class="act" id="pr">列印或存成 PDF</button><button class="act sub" id="bk">看詳細結果</button>
+ $('m').innerHTML=`<div class="rp"><h1>TC8 2026 年度意見調查報告</h1><p class="lead">共收到 ${R.count} 份匿名問卷</p>${LIVE?'<button class="act" id="re">更新數字</button>':''}<button class="act" id="pr">列印或存成 PDF</button><button class="act sub" id="bk">看詳細結果</button>
  <div class="card"><h2>一起討論的問題</h2><ol>${ask.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
  <div class="card"><h2>整體滿意度</h2><div class="hint">題目：${YEAR[1]}　${YEAR[2]}</div>${avg('year','這一題的平均')}</div>
  <div class="card"><h2>8 個項目的平均：${it.length?(it.reduce((t,x)=>t+x[2],0)/it.length).toFixed(1)+' 分':'還沒有人評分'}</h2><div class="hint">每個項目分開打分，由高到低排列。${YEAR[2]}</div>${it.map(([k,n,v])=>line(n,k==='o_meal'?'明年沒有了':'',v.toFixed(1)+' 分',v*10)).join('')}</div>
@@ -80,10 +84,11 @@ function report(){
  ${list('喜歡的進行方式','how',5)}${list('時間怎麼分','mix',4)}${list('多久聚一次','freq',4)}${list('比較能來的時間','day',7)}${list('連續三次未到，就退出分會','rule',4)}${list('大家建議的做法','adj',7)}${list('什麼會讓大家更願意來','come',5)}
  <p class="hint">人數少於 ${R.min} 人的產業不單獨列出。文字意見沒有放進這份報告，避免被認出是誰寫的。</p></div>`;scrollTo(0,0)}
 function draw(){$('nav').parentElement.style.display='';$('nav').innerHTML=STEPS.map((s,i)=>`<button data-go="${i}" class="${i===S?'on':''}">${s}</button>`).join('');$('m').innerHTML=`<h1>${STEPS[S]}</h1><p class="lead">共收到 ${R.count} 份</p><button class="act" id="go">進行分析</button>`+P[S]();scrollTo(0,0)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){S=+b.dataset.go;draw()}const i=e.target.id;if(i==='go')report();if(i==='bk')draw();if(i==='pr')print()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){S=+b.dataset.go;draw()}const i=e.target.id;if(i==='go')report();if(i==='bk')draw();if(i==='pr')print();if(i==='re')location.reload()});
 (async()=>{let t;try{t=localStorage.getItem('tc8_token')}catch(e){}
  if(!t){$('m').innerHTML='<h1>請先登入 TC8 網站</h1><p class="lead">登入後，點「分會管理」，最上面就有「看問卷結果」。</p><button class="act" onclick="location.href=\'../app.html#me\'">去登入</button>';return}
  try{const r=await(await fetch(SURVEY_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'results'})})).json();
   if(!r.ok)return say(r.error==='FORBIDDEN'?'這一頁只有幹部看得到':'讀不到資料，請重新整理');
+  if(LIVE&&(r.test||!r.tally)){const n=r.test?r.real:r.count;$('nav').parentElement.style.display='none';$('m').innerHTML=`<div class="card wait" style="margin-top:26px"><h2>目前收到</h2><div class="big">${n} 份</div><h2>滿 ${r.min} 份，就會出現分析報告</h2><p class="hint">這一頁每 10 秒自動更新</p></div>`;setTimeout(()=>location.reload(),10000);return}
   R=r;if(r.test){$('tst').style.display='block';$('tst').firstChild.textContent=`現在看到的是測試資料。正式問卷收到 ${r.real} 份，滿 ${r.min} 份會自動換成正式結果。`}if(!r.tally)return say(`目前收到 ${r.count} 份，滿 ${r.min} 份就會顯示結果，也可以按「進行分析」`);report()}catch(e){say('讀不到資料，請重新整理')}})();
 </script></body></html>
