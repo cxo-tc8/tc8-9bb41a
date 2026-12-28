@@ -1,0 +1,203 @@
+<!doctype html><html lang="zh-Hant"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TC8 十二月 CXO 講座 12/28</title>
+<style>
+:root{--bg:#050b1f;--w:#eaf0f8;--gold:#e7c675;--cy:#4fc3ff;--sub:#c2d0ee;--line:#2f7fc4;--card:rgba(10,30,74,.72);--z:1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:"PingFang TC","Noto Sans TC",sans-serif;color:var(--w)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;inset:0;background:var(--bg) center/cover;padding:88px 110px 44px;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+section.on{display:flex;animation:in .45s ease-out}
+@keyframes in{from{opacity:0}}
+section.a{background-image:url(img/a.png)}section.b{background-image:url(img/b.png)}section.c{background-image:url(img/c.png)}
+section::after{content:"";position:absolute;right:60px;top:24px;width:160px;height:160px;background:url(img/logo.png) center/contain no-repeat}
+h1{flex:none;align-self:flex-start;margin:0 200px 48px 0;font:600 calc(60px*var(--z))/1.2 "Songti TC",serif;padding-left:30px;border-left:9px solid var(--gold);letter-spacing:2px}
+.foot{flex:none;margin-top:auto;padding-top:30px;text-align:center;color:var(--gold);font:600 calc(36px*var(--z)) "Songti TC",serif}
+.row{display:flex;gap:40px;flex:1 0 auto}
+.card{flex:1;position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.card::before{content:"";position:absolute;left:44px;top:-4px;width:130px;height:6px;background:var(--cy);box-shadow:0 0 16px var(--cy)}
+.mid{align-items:center;text-align:center}
+.g{color:var(--gold);font-weight:600}.s{color:var(--sub)}
+.t1{font-size:calc(56px*var(--z))}.t2{font-size:calc(36px*var(--z))}.t3{font-size:calc(32px*var(--z));line-height:1.45}
+.poster{border:2px solid var(--cy);box-shadow:0 0 28px rgba(79,195,255,.25);object-fit:contain;max-width:100%}
+.code{font:700 calc(64px*var(--z))/1 "SF Mono",Menlo,monospace;letter-spacing:4px;white-space:nowrap}
+.flow{list-style:none;padding:0 0 30px;margin:0 auto;width:1300px;flex:1 0 auto;gap:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.flow::before{content:"";position:absolute;left:11px;top:24px;bottom:24px;width:3px;background:var(--line)}
+.flow li{display:flex;align-items:center;font-size:calc(40px*var(--z));position:relative;padding-left:70px}
+.flow li::before{content:"";position:absolute;left:0;width:25px;height:25px;border-radius:50%;background:var(--gold)}
+.flow b{width:300px;color:var(--gold)}.flow .hot{font-weight:600;color:var(--gold)}
+.org{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.org .n{border:2px solid var(--cy);border-radius:18px;background:rgba(11,42,85,.85);padding:14px 50px;font-size:calc(32px*var(--z));line-height:1.35;color:var(--sub)}.org .n b{display:block;color:var(--w);font-size:calc(44px*var(--z))}.org .gd{border-color:var(--gold)}.org .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:1500px}.org .ar{color:var(--cy);font-size:30px;line-height:1}
+.card.ev{justify-content:flex-start;gap:0;padding:60px 70px}.evd{font-size:calc(92px*var(--z));font-weight:700;color:var(--gold);line-height:1.15;white-space:nowrap}.evd span{font-size:calc(52px*var(--z));margin-left:26px}.evt{font-size:calc(68px*var(--z));font-weight:600;line-height:1.35;margin-top:14px;white-space:nowrap}.evl{height:2px;background:var(--line);margin:34px 0}.evx{font-size:calc(48px*var(--z));line-height:1.6;color:var(--sub);white-space:nowrap}
+.bn{font-size:calc(72px*var(--z));font-weight:700;line-height:1.2;white-space:nowrap}
+.q3s{flex:1 0 auto;display:flex;flex-direction:column;gap:36px;padding-bottom:30px}.card.q3{flex-direction:row;align-items:center;justify-content:flex-start;gap:44px;padding:26px 44px}
+.qn{flex:none;width:calc(84px*var(--z));height:calc(84px*var(--z));border-radius:50%;background:var(--gold);color:#071029;font-size:calc(48px*var(--z));font-weight:700;display:grid;place-items:center}.qh{flex:none;width:4.3em}.qq{font-size:calc(46px*var(--z));font-weight:600;line-height:1.35;margin-bottom:8px}
+.guests{display:grid;grid-template-columns:auto auto auto;gap:24px 46px;font-size:calc(38px*var(--z));align-items:baseline;justify-content:start;white-space:nowrap}
+.guests i{font-style:normal;color:var(--sub);font-size:calc(30px*var(--z))}
+.dia{display:flex;flex-direction:column;align-items:center;gap:10px;width:900px;font-size:calc(24px*var(--z));color:var(--sub);text-align:center}
+.dia div.n{border:2px solid var(--cy);border-radius:14px;background:rgba(11,42,85,.85);padding:10px 30px;line-height:1.4}
+.dia b{display:block;color:var(--w);font-size:calc(31px*var(--z))}.dia div.gd{border-color:var(--gold);background:var(--card)}
+.dia .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.ar{color:var(--cy);font-size:calc(24px*var(--z));line-height:1}
+#pg{position:fixed;right:20px;bottom:14px;color:#7f93bd;font-size:15px}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--cy)}
+
+.nt{display:none}
+#ntbox{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(0,0,0,.92);border-top:2px solid var(--gold);padding:16px 28px 22px;font-size:21px;line-height:1.6;display:none;z-index:20;white-space:pre-line}
+body.notes #ntbox{display:block}
+.ctl{position:fixed;right:16px;top:12px;z-index:15;display:flex;gap:8px;opacity:.1;transition:opacity .2s}.ctl:hover,.ctl:focus-within{opacity:1}
+.ctl button,.ovtop button{background:#0b1a4a;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 15px "PingFang TC",sans-serif;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding:18px 24px 60px;display:none}.ov.show{display:block}
+.ovtop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;color:var(--gold);font-weight:700;position:sticky;top:-18px;background:var(--bg);padding:10px 0;z-index:2}
+.ovtop span{color:var(--sub);font-weight:400}#ovx{margin-left:auto}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.ovt{cursor:grab;border:3px solid transparent;border-radius:10px;position:relative;user-select:none}.ovt.cur{border-color:var(--gold)}.ovt.drag{opacity:.35}
+.ovt.dropL::before,.ovt.dropR::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--cy);border-radius:3px;box-shadow:0 0 14px var(--cy)}.ovt.dropL::before{left:-13px}.ovt.dropR::after{right:-13px}
+.ovb{aspect-ratio:16/9;overflow:hidden;border-radius:8px;position:relative;background:#000}.ovi{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}.ovi section{display:flex!important;animation:none}
+.ovl{padding:6px 4px;color:var(--sub);font-size:15px}.ovl b{color:var(--gold);margin-right:8px}
+body.dragging,body.dragging .ovt{cursor:grabbing}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;height:auto}section{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;animation:none!important}section:last-child{break-after:auto}#pg,#bar,.ctl,.ov,#ntbox{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div id="bar"></div><div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide a" data-id="s01" data-sec="封面" style="padding-top:70px"><div class="nt">一進場就開著這頁。
+請大家拿手機掃左邊 QR，按「報到」輸入碼。報到完再掃右邊 QR 填年度問卷，不用登入、不留姓名。
+掃不到、手機沒電：到報到台找幹部打勾；來賓由介紹人或幹部代為報到。</div>
+ <div class="row" style="gap:36px">
+  <div style="width:480px;flex:none;display:flex;flex-direction:column;gap:20px">
+   <div style="font:600 calc(58px*var(--z))/1.25 'Songti TC',serif">TC8 十二月<br>CXO 講座</div>
+   <div class="g" style="font-size:calc(40px*var(--z))">12/28（一）19:00</div>
+   <div class="t3">2026 最後一場</div>
+   <img src="img/qr.png" alt="掃我報到" style="width:320px;height:320px;background:#fff;border:2px solid var(--cy)">
+   <div class="g t2" style="width:320px;text-align:center">掃我報到</div>
+   <div class="card" style="flex:none;padding:26px 36px"><div class="g t3">今天的報到碼</div><div class="code"></div></div>
+  </div>
+  <div class="card mid" style="margin-top:112px;padding:20px"><img class="poster" src="img/zoey.jpg" alt="" style="width:100%;height:auto"><div class="t3"><span class="g">I</span>　惇恩 Zoey</div></div>
+  <div class="card mid" style="margin-top:112px;padding:20px"><img class="poster" src="img/talk2.jpg" alt="" style="width:100%;height:auto"><div class="t3" style="white-space:nowrap"><span class="g">II</span>　大黑哥、小飛、Tony</div></div>
+  <div style="width:340px;flex:none;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
+   <!-- 三行隱形字跟左欄同高，讓兩個 QR 對齊 -->
+   <div aria-hidden="true" style="visibility:hidden;display:flex;flex-direction:column;gap:20px"><div style="font:600 calc(58px*var(--z))/1.25 'Songti TC',serif">一<br>二</div><div style="font-size:calc(40px*var(--z))">三</div><div class="t3">四</div></div>
+   <img id="qsv" src="img/qr_survey.png" alt="掃我填問卷" style="width:320px;height:320px;background:#fff;border:2px solid var(--gold)">
+   <div class="g t2">掃我填問卷</div>
+   <div class="card mid" style="flex:none;width:100%;padding:26px 20px;gap:12px"><div class="g t3">2026 年度意見調查</div><div class="t3" style="white-space:nowrap">匿名 · 約 5 分鐘</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 流程 -->
+<section class="slide b" data-id="s02" data-sec="當天流程"><div class="nt">時間沿用 11 月的切法，還沒跟講者確認。</div><h1>當天流程</h1><ul class="flow">
+ <li><b>7:00–7:10</b>開場 · 掃碼報到</li>
+ <li><b>7:10–7:40</b>Zoey｜把專業做成品牌</li>
+ <li><b>7:40–8:10</b>大黑哥、小飛、Tony｜不要再學 AI 了？？？</li>
+ <li><b>8:10–8:25</b>一起聊｜這一年，AI 幫到你了嗎？</li>
+ <li><b>8:25–8:40</b>來賓 &amp; 新夥伴介紹</li>
+ <li><b>8:40–8:50</b>分會現況</li>
+ <li><b>8:50–</b>自由交流</li></ul></section>
+
+<!-- 3 感謝 -->
+<section class="slide c" data-id="s14" data-sec="感謝 Jerry"><div class="nt">今年最後一場的餐點由 Jerry 贊助，請大家一起謝謝 Jerry。</div><h1>感謝贊助</h1><div style="margin:auto 0;text-align:center"><div class="t1">今年最後一場的餐點</div><div class="g" style="font:600 calc(110px*var(--z))/1.5 'Songti TC',serif">感謝 Jerry 大大</div></div></section>
+
+<!-- 4 講座 I -->
+<section class="slide b" data-id="s03" data-sec="講座 I　Zoey"><div class="nt">Zoey 做的是商業視覺定位和整體形象。這場拿自己的公司 CHUN EN 當案例，從形象定位、品牌呈現講到服務流程，AI 在每一段怎麼幫她加分。
+講者上台用自己的簡報。</div><h1>CXO 講座 I</h1><div class="row" style="align-items:center;gap:80px">
+ <img class="poster" src="img/zoey.jpg" alt="" style="height:780px;flex:none">
+ <div style="flex:1;display:flex;flex-direction:column;gap:34px"><div style="font:600 calc(84px*var(--z))/1.3 'Songti TC',serif">把專業做成品牌</div><div class="g" style="font-size:calc(50px*var(--z))">AI 如何為我的公司加分</div><div class="t1" style="margin-top:30px">惇恩 Zoey</div><div class="t3 s">CHUN EN 創辦人<br>商業視覺定位 · 整體形象顧問</div></div>
+</div></section>
+
+<!-- 5 講座 II -->
+<section class="slide b" data-id="s15" data-sec="講座 II　大黑哥、小飛、Tony"><div class="nt">年初 TC8 才定調今年是 AI 元年，怎麼到了年底就叫大家不要再學 AI 了？留給三位講者自己揭曉，不要先爆雷。</div><h1>CXO 講座 II</h1><div class="row" style="align-items:center;gap:80px">
+ <img class="poster" src="img/talk2.jpg" alt="" style="height:740px;flex:none">
+ <div style="flex:1;display:flex;flex-direction:column;gap:34px"><div style="font:600 calc(76px*var(--z))/1.3 'Songti TC',serif"><span style="white-space:nowrap">不要再學</span><br><span style="white-space:nowrap">AI 了？？？</span></div><div class="g" style="font-size:calc(50px*var(--z))">這話是何居心？</div><div class="t1" style="margin-top:30px">大黑哥<br>小飛<br>Tony</div></div>
+</div></section>
+
+<!-- 6 討論 -->
+<section class="slide b" data-id="s05" data-sec="一起聊"><div class="nt">共 15 分鐘，每題約 5 分鐘。先請台下舉手，再請講者回應。灰字是追問，現場冷掉再用。</div><h1>一起聊 － 這一年，AI 幫到你了嗎？</h1>
+<div class="q3s"><div class="card q3"><div class="qn">1</div><div class="g t1 qh">這一年</div><div><div class="qq">AI 真的幫你做到了哪一件事？</div><div class="s t3">省到時間、多了客人，還是只是多學了幾個工具？</div></div></div><div class="card q3"><div class="qn">2</div><div class="g t1 qh">你的專業</div><div><div class="qq">別人從外面看得出你有多厲害嗎？</div><div class="s t3">名片、網站、報價單、第一次見面，講的是同一件事嗎？</div></div></div><div class="card q3"><div class="qn">3</div><div class="g t1 qh">2027</div><div><div class="qq">明年，你打算不再學什麼、真的做完什麼？</div><div class="s t3">只選一件，講給旁邊的人聽。</div></div></div></div></section>
+
+<!-- 7 來賓 -->
+<section class="slide b" data-id="s04" data-sec="來賓 &amp; 新夥伴"><div class="nt">12/28 查平台：來賓 2 位。</div><h1>來賓 &amp; 新夥伴介紹</h1><div class="row">
+ <div class="card mid"><div class="t1 g">歡迎新夥伴</div><div class="t2">本月新加入的夥伴<br>請上台跟大家打聲招呼</div></div>
+ <div class="card mid"><div class="t1 g">歡迎來賓<span id="gn"></span></div><div class="guests"><span class="s">幹部登入後顯示</span></div></div>
+</div><div class="foot" style="font-family:inherit;font-size:calc(32px*var(--z))">每位 2 分鐘：姓名 &amp; 公司 / 職業　｜　目前如何使用 AI？　｜　今天參加 TC8 的心得？</div></section>
+
+<!-- 6 分會現況 -->
+<section class="slide b" data-id="s06" data-sec="分會現況"><div class="nt">夥伴 87（11/29 核對）、報名 42、來賓 2（12/28 查平台）；實到看報到板。
+餐點：累計 2 次臨時取消，下次停餐一次。</div><h1>分會現況 － 人數與來賓</h1><div class="row">
+ <div class="card" style="justify-content:flex-start;padding-top:80px"><div class="t1 g">夥伴 87 位</div><div class="t2 g">本月報名 42 位 · 48%</div><div class="t3">上個月報名 29 位</div></div>
+ <div class="card" style="justify-content:flex-start;padding-top:80px"><div class="t1 g">來賓每次 $1,000</div><div class="t2 g">請交給財務長 馬怪</div><div class="t3">每一次都收，為了維護品質</div></div>
+ <div class="card" style="justify-content:flex-start;padding-top:80px"><div class="t1 g">出席與請假</div><div class="t2 g">連續三次未到，取消會籍</div><div class="t3">單次不到，不用 LINE 幹部<br>會連續三次不到，先請假</div></div>
+</div><div class="card" style="flex:none;margin-top:40px;padding:34px 44px"><div class="t3"><span class="g">取消餐點</span>　前一天自己上網站取消；當天 12:00 前 LINE 幹部　｜　累計 2 次臨時取消，下次停餐一次</div></div>
+<div class="foot">位置要留給真的會用的人</div></section>
+
+<!-- 9 精神 -->
+<section class="slide c" data-id="s09" data-sec="TC8 精神"><div class="nt"></div><h1>TC8 精神</h1><div style="font:600 calc(92px*var(--z)) 'Songti TC',serif;text-align:center;margin:60px 0 90px">「 輸出，逼自己輸入 」</div>
+<div class="row" style="flex:none;height:300px;padding:0 100px">
+ <div class="card mid"><div class="t1 g" style="font-size:calc(46px*var(--z))">學長姐制</div><div class="s" style="font-size:calc(29px*var(--z));line-height:1.5">私訊夥伴或請幹部協助連結<br>互助成長</div></div>
+ <div class="card mid"><div class="t1 g" style="font-size:calc(46px*var(--z))">不定期小聚</div><div class="s" style="font-size:calc(29px*var(--z));line-height:1.5">10–15 人的主題交流<br>時間另行公告<br>請注意群組訊息</div></div>
+ <div class="card mid"><div class="t1 g" style="font-size:calc(46px*var(--z))">現場掃碼報到</div><div class="s" style="font-size:calc(29px*var(--z));line-height:1.5">自己用手機完成<br>報名沒報到，視同缺席</div></div>
+</div><div class="foot" style="font-family:inherit">No Warrior Left Behind · TC8 共同前進</div></section>
+
+<!-- 10 結尾 -->
+<section class="slide c" data-id="s10" data-sec="結尾"><div class="nt">還沒報到的現在掃。一月的日期確定後補在這頁。</div><div style="text-align:center;margin-top:130px"><div style="font:600 calc(120px*var(--z)) 'Songti TC',serif">感謝大家</div><div class="t1" style="margin-top:40px;font-size:calc(46px*var(--z))">2026 收尾，2027 再一起往前</div></div>
+<div class="card" style="position:absolute;left:80px;bottom:70px;padding:34px 44px"><div class="g t3">今天的報到碼</div><div class="code"></div></div>
+<img src="img/qr.png" alt="掃我報到" style="position:absolute;right:80px;bottom:70px;width:320px;background:#fff;border:2px solid var(--cy)"></section>
+
+</div><div id="pg"></div>
+<div id="ntbox"></div>
+<div class="ctl"><button onclick="location.href='../../app.html#decks'">‹ 月會簡報</button><button id="zm" title="字小一點（−）">A−</button><button id="zp" title="字大一點（＋）">A＋</button><button id="nb" title="講者備忘（N）">備忘</button><button id="obn" title="總覽（G）">總覽</button></div>
+<div class="ov" id="ov"><div class="ovtop">總覽<span>拖一張到別張左右放開＝換位置　·　點一下＝跳過去　·　G／Esc 關掉</span><b id="ovmsg"></b><button id="ovcopy">複製排序給 Claude</button><button id="ovreset">還原排序</button><button id="ovx">關掉</button></div><div class="ovg" id="ovg"></div></div>
+<script>
+// 行為照 106 夾 說明會簡報.html：簡報筆、A−A＋、備忘、總覽拖拉
+const CODE='登入後顯示';
+document.querySelectorAll('.code').forEach(e=>e.textContent=CODE);
+const $=x=>document.getElementById(x),st=$('stage'),OV=$('ov'),OVG=$('ovg'),KEY='tc8-1228-';
+const mem={get(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(KEY+k):localStorage.setItem(KEY+k,v)}catch(e){}}};
+const list=()=>[...st.querySelectorAll(':scope>section')];
+const ORIG=list().map(x=>x.dataset.id);let S=list(),i=0,z=+mem.get('zoom')||1;
+function arrange(ids){const cur=S[i];ids=ids.filter(d=>ORIG.includes(d));ORIG.forEach((d,n)=>{if(!ids.includes(d))ids.splice(n?ids.indexOf(ORIG[n-1])+1:0,0,d)});ids.forEach(d=>st.appendChild(S.find(x=>x.dataset.id===d)));S=list();i=Math.max(0,S.indexOf(cur))}
+if(mem.get('order')&&!/HeadlessChrome/.test(navigator.userAgent))arrange(mem.get('order').split(','));i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;ovScale()}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));S[i].scrollTop=0;$('pg').textContent=(i+1)+' / '+S.length;$('bar').style.width=(i+1)/S.length*100+'%';$('ntbox').textContent=S[i].querySelector('.nt').textContent||'（這頁沒有備忘）';try{sessionStorage.setItem(KEY+'i',i);history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function zoom(d){z=Math.max(.7,Math.min(1.5,Math.round((z+d)*10)/10));mem.set('zoom',z);fitZ()}
+// 字放大時，每頁各自停在裝得下的最大字級
+function fitZ(){S.forEach(s=>{const d=s.style.display;s.style.display='flex';let q=z;const bad=()=>s.scrollHeight>1082||s.scrollWidth>1922||[...s.querySelectorAll('.card,.n')].some(c=>c.scrollHeight>c.clientHeight+2||c.scrollWidth>c.clientWidth+2);s.style.setProperty('--z',q);while(q>.7&&bad()){q=Math.round((q-.02)*100)/100;s.style.setProperty('--z',q)}s.style.display=d})}
+const notes=()=>document.body.classList.toggle('notes');
+// 總覽＋拖拉（追滑鼠，不用瀏覽器內建拖放，Safari 也行）
+function ovScale(){const b=OVG.querySelector('.ovb');if(b)OVG.querySelectorAll('.ovi').forEach(x=>x.style.transform=`scale(${b.clientWidth/1920})`)}
+function ovBuild(){OVG.innerHTML='';S.forEach((s,k)=>{const t=document.createElement('div');t.className='ovt'+(k===i?' cur':'');t.dataset.k=k;t.innerHTML='<div class="ovb"><div class="ovi"></div></div><div class="ovl"><b>'+(k+1)+'</b></div>';t.querySelector('.ovl').append(s.dataset.sec);t.querySelector('.ovi').append(s.cloneNode(true));t.onclick=()=>{if(!dJust){show(k);ovToggle(false)}};t.addEventListener('pointerdown',e=>{if(e.button)return;dk=k;dx=e.clientX;dy=e.clientY;moved=false;if(e.pointerType==='mouse')e.preventDefault()});OVG.append(t)});ovScale()}
+function ovToggle(on=!OV.classList.contains('show')){OV.classList.toggle('show',on);if(on){ovBuild();const c=OVG.querySelector('.cur');c&&c.scrollIntoView({block:'center'})}}
+let dk=null,dx,dy,moved,over=null,left,dJust=false;
+const marks=()=>OVG.querySelectorAll('.dropL,.dropR').forEach(x=>x.classList.remove('dropL','dropR'));
+addEventListener('pointermove',e=>{if(dk===null)return;if(!moved&&Math.abs(e.clientX-dx)+Math.abs(e.clientY-dy)<8)return;if(!moved){moved=true;OVG.children[dk].classList.add('drag');document.body.classList.add('dragging')}marks();over=null;const el=document.elementFromPoint(e.clientX,e.clientY),o=el&&el.closest('.ovt');if(o&&+o.dataset.k!==dk){const r=o.getBoundingClientRect();left=e.clientX<r.left+r.width/2;o.classList.add(left?'dropL':'dropR');over=o}if(e.clientY<70)OV.scrollTop-=18;else if(e.clientY>innerHeight-70)OV.scrollTop+=18});
+addEventListener('pointerup',()=>{if(dk===null)return;const from=dk,o=over;dk=over=null;document.body.classList.remove('dragging');marks();OVG.querySelectorAll('.drag').forEach(x=>x.classList.remove('drag'));if(!moved)return;dJust=true;setTimeout(()=>dJust=false,0);if(!o)return;
+ const ids=S.map(x=>x.dataset.id),to=ids[+o.dataset.k],mv=ids.splice(from,1)[0];ids.splice(ids.indexOf(to)+(left?0:1),0,mv);arrange(ids);mem.set('order',ids.join(','));const y=OV.scrollTop;ovBuild();OV.scrollTop=y;show(i);$('ovmsg').textContent='✅ 已換位置，這台電腦會記住'});
+addEventListener('pointercancel',()=>{dk=over=null;marks();document.body.classList.remove('dragging')});
+$('ovcopy').onclick=()=>{const t='套用簡報排序：'+S.map(x=>x.dataset.id).join(',');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('ovmsg').textContent='✅ 已複製，貼給 Claude 就會寫進檔案',()=>$('ovmsg').textContent=t)};
+$('ovreset').onclick=()=>{arrange(ORIG);mem.set('order',null);ovBuild();show(i);$('ovmsg').textContent='已還原'};
+$('ovx').onclick=()=>ovToggle(false);$('obn').onclick=()=>ovToggle(true);$('zm').onclick=()=>zoom(-.1);$('zp').onclick=()=>zoom(.1);$('nb').onclick=notes;
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();b.blur()}));OV.addEventListener('click',e=>e.stopPropagation());$('ntbox').addEventListener('click',e=>e.stopPropagation());
+// 簡報筆：各牌送的鍵不同，全部接。網址加 ?keys=1 會顯示收到哪個鍵
+let kd=null;if(/[?&]keys=1/.test(location.search)){kd=document.body.appendChild(document.createElement('div'));kd.style.cssText='position:fixed;left:24px;bottom:60px;z-index:40;background:#e7c675;color:#111;padding:6px 14px;border-radius:999px;font:600 18px monospace'}
+addEventListener('load',()=>window.focus());
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if(kd)kd.textContent='收到：'+(k===' '?'Space':k)+'（'+e.code+'）';
+ if(/^[gGoO]$/.test(k))return ovToggle();
+ if(OV.classList.contains('show')){if(k==='Escape')ovToggle(false);return}
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();show(i-1)}
+ else if(k==='F5'||k==='Escape'&&!document.fullscreenElement){e.preventDefault();if(!document.fullscreenElement)document.documentElement.requestFullscreen()}
+ else if(k==='.'||/^[bB]$/.test(k))document.body.style.opacity=document.body.style.opacity==='0'?'':'0';
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(/^[nN]$/.test(k))notes();else if(k==='-')zoom(-.1);else if(k==='='||k==='+')zoom(.1);
+ else if(/^[fF]$/.test(k))document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
+document.addEventListener('click',e=>show(e.clientX<innerWidth/3?i-1:i+1));
+let x0;st.addEventListener('touchstart',e=>x0=e.touches[0].clientX);st.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60){e.preventDefault();show(i+(d<0?1:-1))}});
+addEventListener('resize',fit);addEventListener('load',fitZ);addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
+zoom(0);fit();let h=parseInt(location.hash.slice(1));if(!h)try{h=+sessionStorage.getItem(KEY+'i')+1}catch(e){}show((h||1)-1);
+
+// 來賓與報到碼：不寫進公開檔，用幹部登入向平台讀
+(async()=>{const FIX={};let t=null;try{t=localStorage.getItem('tc8_token')}catch(e){}if(!t)return;
+try{const r=await(await fetch('https://fehubnmhohnkftjbozls.supabase.co/functions/v1/checkin',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'board',post_id:52})})).json();if(!r.ok)return;
+if(r.code)document.querySelectorAll('.code').forEach(e=>e.textContent=r.code);
+const gs=r.guests||[],box=document.querySelector('.guests'),H=n=>{const m=(n||'').match(/[（(]([^）)]+)[）)]/);return m?m[1]:(n||'')};
+const host=g=>FIX[g.id]||H(g.host_name||g.host||((r.members||[]).find(m=>m.id===g.host_id)||{}).name);
+box.textContent='';gs.forEach(g=>{[['span',g.name],['span',(g.company||'').replace(/(股份)?有限公司$/,'')],['i',host(g)?'／'+host(g):'']].forEach(([k,v])=>{const e=document.createElement(k);e.textContent=v;box.append(e)})});
+document.getElementById('gn').textContent='（'+gs.length+' 位）';fitZ()}catch(e){console.error(e)}})();
+</script></body></html>
