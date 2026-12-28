@@ -41,8 +41,17 @@ body{padding-bottom:40px}.b{padding:9px 0;border-top:1px solid #e2e7ef}.b div:fi
 .say{border-top:1px solid #e2e7ef;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}header .w a{margin-left:auto;border:1px solid #fff;border-radius:20px;padding:5px 16px;font-size:16px;color:#fff;text-decoration:none;white-space:nowrap}
 .act{border:0;border-radius:25px;height:50px;padding:0 28px;background:var(--or);color:#fff;font-weight:700;cursor:pointer;margin:0 10px 18px 0}.act.sub{background:#fff;color:var(--blue);border:1px solid var(--blue)}
 .rp ol{padding-left:28px}.rp li{padding:5px 0}.rp .card{break-inside:avoid}
+/* 圖像化報告：一頁一個主題 */
+.vt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}.vt button{border:1px solid #8795ad;background:#fff;border-radius:22px;padding:7px 16px;font-size:17px;cursor:pointer}.vt button.on1{font-weight:700;background:var(--blue);border-color:var(--blue);color:#fff}
+.vp{display:none}.vp.on{display:block}.vp h1{margin:0 0 12px;font-size:27px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}.vp .card{margin:0;padding:16px 20px}
+.kp{text-align:center}.kp b{display:block;font-size:54px;line-height:1.15;color:var(--navy)}.kp small{font-size:17px;color:var(--mu);display:block}
+.h{display:grid;grid-template-columns:var(--lw,230px) 1fr 62px;gap:10px;align-items:center;min-height:35px;font-size:17px;line-height:1.3}.h u{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--blue);min-width:2px}.h.t u{background:var(--or)}.h.t span{font-weight:700}.h em{font-style:normal;font-weight:700;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:8px;height:200px;border-bottom:1px solid #8795ad;margin-top:10px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-weight:700;font-size:17px}.cols u{display:block;width:100%;max-width:46px;border-radius:4px 4px 0 0;background:var(--blue)}.cols .t u{background:var(--or)}.cl{display:flex;gap:8px;font-size:16px;color:var(--mu)}.cl span{flex:1;text-align:center;white-space:nowrap}
+.st{display:flex;gap:2px;height:46px;margin:12px 0 10px}.st i{display:block;border-radius:4px;min-width:4px}.lg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.qs li{font-size:22px;padding:9px 0}@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}.h{grid-template-columns:1fr 54px;gap:2px 10px;padding:5px 0}.h span{grid-column:1/3}}
+@media print{.vt{display:none}.vp{display:block!important;break-inside:avoid;margin-bottom:14px}.h u,.cols u,.st i,.lg i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 /* 現場版：從月會簡報第 6 頁進來，投影用大字 */
-body.live .w{max-width:1100px}@media(min-width:1200px){body.live main{zoom:1.45}}body.live #bk,body.live #pr{display:none}.big{font-size:110px;line-height:1.2;font-weight:800;color:var(--or);text-align:center}.wait{text-align:center;padding:40px 20px}
+body.live{padding-bottom:0}body.live .w{max-width:1100px}body.live #bk,body.live #pr{display:none}.big{font-size:110px;line-height:1.2;font-weight:800;color:var(--or);text-align:center}.wait{text-align:center;padding:40px 20px}
 @media print{@page{size:A4;margin:12mm 14mm}header,nav,.act{display:none!important}body{background:#fff;font-size:11pt;padding:0}.card{border-color:#999;padding:10px 14px;margin-bottom:10px}h1{font-size:16.5pt;margin-top:0}h2{font-size:12pt}.hint{font-size:9pt}.bar,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body>
 <header><div class="w"><img src="logo.png" alt="TC8"><b>年度問卷結果</b><a href="../app.html#admin">回分會管理</a></div></header><div id="tst" style="display:none;background:#fff3e0;border-bottom:1px solid #e0a35c"><div class="w" style="padding-top:12px;padding-bottom:12px"></div></div>
@@ -75,20 +84,35 @@ function report(){
  const same=it.length&&it[0][2]===it[it.length-1][2];
  const ask=[low&&!same&&`「${low[1]}」分數最低，平均 ${low[2].toFixed(1)} 分。明年可以怎麼改？`,lack&&`${lack[1]} 人覺得「${lack[0]}」。我們先做哪一件事？`,want[0]&&`最多人想學「${want[0][0]}」${want[1]?`，再來是「${want[1][0]}」`:''}。誰可以來帶？`,how&&`最多人喜歡「${how[0]}」${day?`，最多人能來的時間是「${day[0]}」`:''}。明年要不要這樣排？`,all&&`${all} 人回答出席規則，${ru['認同']||0} 人認同，${no} 人不認同或希望調整。${no&&adj?`要不要加入「${adj[0]}」？`:'要不要照現在的規則走？'}`].filter(Boolean);
  $('nav').parentElement.style.display='none';
- $('m').innerHTML=`<div class="rp"><h1>TC8 2026 年度意見調查報告</h1><p class="lead">共收到 ${R.count} 份匿名問卷</p>${LIVE?'<button class="act" id="re">更新數字</button>':''}<button class="act" id="pr">列印或存成 PDF</button><button class="act sub" id="bk">看詳細結果</button>
- <div class="card"><h2>一起討論的問題</h2><ol>${ask.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
- <div class="card"><h2>整體滿意度</h2><div class="hint">題目：${YEAR[1]}　${YEAR[2]}</div>${avg('year','這一題的平均')}</div>
- <div class="card"><h2>8 個項目的平均：${it.length?(it.reduce((t,x)=>t+x[2],0)/it.length).toFixed(1)+' 分':'還沒有人評分'}</h2><div class="hint">每個項目分開打分，由高到低排列。${YEAR[2]}</div>${it.map(([k,n,v])=>line(n,k==='o_meal'?'明年沒有了':'',v.toFixed(1)+' 分',v*10)).join('')}</div>
- ${list('大家覺得最缺什麼','lack',5)}${list('分享內容的難度','level',6)}${list('AI 方面最缺什麼','ailack',5)}${list('2027 年最想學的 10 個主題',DIR,10)}
- ${Object.entries(R.by_ind||{}).map(([n,g])=>`<div class="card"><h2>${esc(n)}最想學</h2><div class="hint">${g.count} 人填寫</div>${Object.entries(g.want).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x,c])=>line(x,'',`${c} 人`,c/g.count*100)).join('')}</div>`).join('')}
- ${list('喜歡的進行方式','how',5)}${list('時間怎麼分','mix',4)}${list('多久聚一次','freq',4)}${list('比較能來的時間','day',7)}${list('連續三次未到，就退出分會','rule',4)}${list('大家建議的做法','adj',7)}${list('什麼會讓大家更願意來','come',5)}
- <p class="hint">人數少於 ${R.min} 人的產業不單獨列出。文字意見沒有放進這份報告，避免被認出是誰寫的。</p></div>`;scrollTo(0,0)}
+ // 圖：最高的（或最低分的）用橘色，其他藍色；數字直接寫在旁邊，不靠顏色分辨
+ const sum=k=>Object.values(R.tally[k]||{}).reduce((a,b)=>a+b,0),none='<p class="hint">還沒有人回答</p>';
+ const hb=(l,fmt,max,hot,w)=>l.length?l.map(([n,v])=>`<div class="h${hot(v)?' t':''}" title="${esc(n)}：${fmt(v)}"${w?` style="--lw:${w}px"`:''}><span>${esc(n)}</span><div><u style="width:${v/max*100}%"></u></div><em>${fmt(v)}</em></div>`).join(''):none;
+ const top=(k,n,w)=>{const l=rank(k).slice(0,n),m=l.length?l[0][1]:1;return hb(l,v=>v+' 人',m,v=>v===m,w)};
+ const col=(ks,k,lab)=>{const y=R.tally[k]||{},v=ks.map(x=>y[x]||0),m=Math.max(1,...v);return`<div class="cols">${v.map((c,n)=>`<div class="${c===m&&c?'t':''}" title="${ks[n]}：${c} 人">${c||''}<u style="height:${c/m*82}%"></u></div>`).join('')}</div><div class="cl">${lab.map(x=>`<span>${x}</span>`).join('')}</div>`};
+ const st=(k,cs)=>{const y=R.tally[k]||{},a=sum(k);return a?`<div class="st">${cs.map(([n,c])=>y[n]?`<i style="flex:${y[n]};background:${c}" title="${n}：${y[n]} 人"></i>`:'').join('')}</div><div class="lg">${cs.map(([n,c])=>`<span><i style="background:${c}"></i>${n} <b>${y[n]||0} 人</b></span>`).join('')}</div>`:none};
+ const cd=(t,b,h)=>`<div class="card"><h2>${t}</h2>${h?`<div class="hint">${h}</div>`:''}${b}</div>`,ten=[1,2,3,4,5,6,7,8,9,10],lo=it.length?it[it.length-1][2]:0;
+ const cat=DIR.map(k=>[Q[k][0],sum(k)]).sort((a,b)=>b[1]-a[1]);
+ const V=[['總覽',`<h1>這一年，大家給 TC8 幾分？</h1><div class="g3"><div class="card kp"><small>收到問卷</small><b>${R.count}</b><small>份</small></div><div class="card kp"><small>整體滿意度</small><b style="color:var(--or)">${y===null?'—':y.toFixed(1)}</b><small>滿分 10 分</small></div><div class="card kp"><small>認同出席規則</small><b>${ru['認同']||0}</b><small>${all} 人回答</small></div></div>${cd('整體滿意度：每個分數有幾人',col(ten,'year',ten.map(n=>n+' 分')))}`],
+ ['各項分數',`<h1>哪裡做得好，哪裡要加強？</h1>${cd('8 個項目的平均分數',hb(it.map(([k,n,v])=>[n+(k==='o_meal'?'（明年沒有了）':''),v]),v=>v.toFixed(1)+' 分',10,v=>!same&&v===lo,270),same?'滿分 10 分':'滿分 10 分，橘色是分數最低的')}`],
+ ['缺什麼',`<h1>大家覺得還缺什麼？</h1><div class="g2">${cd('TC8 現在缺什麼',top('lack',6,210),'可以複選')}${cd('AI 方面最缺什麼',top('ailack',6,210),'可以複選')}</div><div style="margin-top:14px">${cd('分享內容的難度',st('level',[['太簡單','#8fb0e8'],['偏簡單','#5b86d6'],['剛剛好','#1E40A0'],['偏難','#e08a4f'],['太難','#cf5413'],['有時太簡單，有時太難','#8a94a6']]))}</div>`],
+ ['想學什麼',`<h1>2027 年，大家想學什麼？</h1><div class="g2">${cd('最想學的 10 個主題',top(DIR,10,220),'可以複選')}${cd('哪一類最多人勾',hb(cat,v=>v+' 次',Math.max(1,cat[0][1]),v=>v&&v===cat[0][1],150),'每一類被勾選的總次數')}</div>`],
+ ['怎麼進行',`<h1>明年的月會，怎麼安排？</h1><div class="g2">${cd('喜歡的進行方式',top('how',6,220),'可以複選')}${cd('哪些時間比較能來',col(Q.day[3],'day',['週一晚','週二晚','週三晚','週四晚','週五晚','平日','週末']),'可以複選，平日和週末是指白天')}</div><div class="g2" style="margin-top:14px">${cd('多久聚一次',top('freq',4,250))}${cd('時間怎麼分',top('mix',4,170))}</div>`],
+ ['出席規則',`<h1>連續三次未到，就退出分會？</h1>${cd('大家認同嗎',st('rule',[['認同','#1E40A0'],['方向認同，但做法要調整','#cf5413'],['不認同','#7a1f1f'],['沒有意見','#8a94a6']]))}<div class="g2" style="margin-top:14px">${cd('大家建議的做法',top('adj',6,230),'可以複選')}${cd('什麼會讓大家更願意來',top('come',6,230),'可以複選')}</div>`],
+ ['一起討論',`<h1>一起討論的問題</h1><div class="card qs"><ol>${ask.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>還沒有足夠的回答</li>'}</ol></div>`]];
+ $('m').innerHTML=`<div class="rp"><div class="vt">${V.map((v,n)=>`<button data-vp="${n}">${v[0]}</button>`).join('')}</div>${V.map(v=>`<section class="vp">${v[1]}</section>`).join('')}<div style="margin-top:14px"><button class="act" id="pr">列印或存成 PDF</button><button class="act sub" id="bk">看詳細結果</button><span class="hint">${LIVE?'數字每 20 秒自動更新。':''}共 ${R.count} 份匿名問卷，文字意見不放進來，避免被認出是誰寫的。</span></div></div>`;vgo(VI);scrollTo(0,0)}
+// 報告翻頁：點上面的頁籤，或用簡報筆／方向鍵
+let VI=0;const vgo=n=>{const l=document.querySelectorAll('.vp');if(!l.length)return;VI=Math.max(0,Math.min(l.length-1,n));l.forEach((x,j)=>x.classList.toggle('on',j===VI));document.querySelectorAll('[data-vp]').forEach((x,j)=>x.classList.toggle('on1',j===VI));vfit()};
+const vfit=()=>{if(!LIVE)return;const m=$('m');m.style.zoom=1;if(innerWidth<1000)return;m.style.zoom=Math.max(.72,Math.min(innerWidth/1130,(innerHeight-100)/m.offsetHeight,1.9))};
+addEventListener('resize',vfit);
+addEventListener('keydown',e=>{if(!document.querySelector('.vp')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();vgo(VI+1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();if(!VI&&LIVE)location.href='../decks/'+LIVE+'/index.html#6';else vgo(VI-1)}});
+
 function draw(){$('nav').parentElement.style.display='';$('nav').innerHTML=STEPS.map((s,i)=>`<button data-go="${i}" class="${i===S?'on':''}">${s}</button>`).join('');$('m').innerHTML=`<h1>${STEPS[S]}</h1><p class="lead">共收到 ${R.count} 份</p><button class="act" id="go">進行分析</button>`+P[S]();scrollTo(0,0)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){S=+b.dataset.go;draw()}const i=e.target.id;if(i==='go')report();if(i==='bk')draw();if(i==='pr')print();if(i==='re')location.reload()});
-(async()=>{let t;try{t=localStorage.getItem('tc8_token')}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){S=+b.dataset.go;draw()}const i=e.target.id;if(i==='go')report();if(i==='bk')draw();if(i==='pr')print();const v=e.target.closest('[data-vp]');if(v){vgo(+v.dataset.vp);v.blur()}});
+const load=async(first)=>{let t;try{t=localStorage.getItem('tc8_token')}catch(e){}
  if(!t){$('m').innerHTML='<h1>請先登入 TC8 網站</h1><p class="lead">登入後，點「分會管理」，最上面就有「看問卷結果」。</p><button class="act" onclick="location.href=\'../app.html#me\'">去登入</button>';return}
  try{const r=await(await fetch(SURVEY_FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'results'})})).json();
-  if(!r.ok)return say(r.error==='FORBIDDEN'?'這一頁只有幹部看得到':'讀不到資料，請重新整理');
+  if(!r.ok)return first&&say(r.error==='FORBIDDEN'?'這一頁只有幹部看得到':'讀不到資料，請重新整理');
   if(LIVE&&(r.test||!r.tally)){const n=r.test?r.real:r.count;$('nav').parentElement.style.display='none';$('m').innerHTML=`<div class="card wait" style="margin-top:26px"><h2>目前收到</h2><div class="big">${n} 份</div><h2>滿 ${r.min} 份，就會出現分析報告</h2><p class="hint">這一頁每 10 秒自動更新</p></div>`;setTimeout(()=>location.reload(),10000);return}
-  R=r;if(r.test){$('tst').style.display='block';$('tst').firstChild.textContent=`現在看到的是測試資料。正式問卷收到 ${r.real} 份，滿 ${r.min} 份會自動換成正式結果。`}if(!r.tally)return say(`目前收到 ${r.count} 份，滿 ${r.min} 份就會顯示結果，也可以按「進行分析」`);report()}catch(e){say('讀不到資料，請重新整理')}})();
+  R=r;if(r.test){$('tst').style.display='block';$('tst').firstChild.textContent=`現在看到的是測試資料。正式問卷收到 ${r.real} 份，滿 ${r.min} 份會自動換成正式結果。`}if(!r.tally)return say(`目前收到 ${r.count} 份，滿 ${r.min} 份就會顯示結果，也可以按「進行分析」`);report()}catch(e){if(first)say('讀不到資料，請重新整理')}};
+load(1);if(LIVE)setInterval(()=>{if(document.querySelector('.vp'))load()},20000);
 </script></body></html>
